@@ -1,9 +1,13 @@
 ﻿# RouteWatch PT6 - Test and Verification Record
 
+**Course:** ITSD81 — Desktop Application Development
+**Authors:** Charles C. Dimakuta, Jayvhine Mae Lumapas
+**Repository:** https://github.com/ialil/actt6
+
 ## Automated Test Suite
 
-- Command: dotnet test RouteWatch.sln --verbosity normal
-- Result: 9 passed, 0 failed, 0 skipped (TC01-TC08 plus ExampleHttpHandlerTest).
+- **Command:** dotnet test RouteWatch.sln --verbosity normal
+- **Result:** 9 passed, 0 failed, 0 skipped (TC01-TC08 plus ExampleHttpHandlerTest).
 
 | Case | Status | Summary of Verification |
 |---|---|---|
@@ -18,5 +22,5 @@
 
 ## Manual Acceptance Checks
 
-- MA-01 (Responsive External Operations): Published output built (.\publish\win-x64); run Start-HubLink.cmd, test Use delay test (MA-01) and filter/window interaction while busy, uncheck afterward, and verify failure handling with the local service stopped.
-- MA-02 (Self-Contained Application Release): Published with -c Release -r win-x64 --self-contained true -o .\publish\win-x64; RouteWatch.Desktop.exe and appsettings.json confirmed in .\publish\win-x64 and ready to launch outside Visual Studio.
+- **MA-01 (Responsive External Operations):** Verified against HubLink-Local-Server (http://127.0.0.1:5080, branch BR-001). With Use delay test (MA-01) enabled, the UI displayed the loading status, remained responsive during the 10-second delay (allowing status filter interaction while preventing overlapping refreshes), and saved retrieved shipments upon completion. Cleared the delay test toggle afterward and verified that stopping the local HubLink service reports a clear failure message while preserving previously saved records.
+- **MA-02 (Self-Contained Application Release):** Published with dotnet publish .\RouteWatch.Desktop\RouteWatch.Desktop.csproj -c Release -r win-x64 --self-contained true -o .\publish\win-x64. Verified RouteWatch.Desktop.exe, appsettings.json, and all Avalonia/.NET runtime dependencies exist in .\publish\win-x64 and launched RouteWatch.Desktop.exe directly outside Visual Studio with working local persistence and filtering.
